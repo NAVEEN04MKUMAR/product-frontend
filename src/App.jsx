@@ -1,34 +1,24 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
-import Registerform from './basicform.jsx';
-import { BrowserRouter as Router, Route, Routes,Navigate } from "react-router-dom";
-// import Loginform from './loginform.jsx';
-// import Userdetails from './Userdetails.jsx';
-// import Dashboard from './Dashboard.jsx'; 
-import Products from '../src/get-post-delete/get-post-delete.jsx'; 
-
+import { BrowserRouter, Navigate, NavLink, Route, Routes } from 'react-router-dom';
+import ProductManager from './products/ProductManager.jsx';
 
 function App() {
-  // const [count, setCount] = useState(0)
-
   return (
-    <Router>
-      <div>
-        <h1>Form</h1>
-       
+    <BrowserRouter>
+      <header className="app-header">
+        <h1>Product Manager</h1>
+        <nav className="app-nav">
+          <NavLink to="/products">Products</NavLink>
+        </nav>
+      </header>
+      <main>
         <Routes>
-          {/* <Route path="/register" element={<Registerform />} />
-          <Route path="/" element={<Dashboard />} />
-          <Route path="/login" element={<Loginform />} />
-          <Route path="/userdetails" element={<Userdetails />} /> */}
-                    <Route path="/products" element={<Products/>} />
-
+          <Route path="/" element={<Navigate to="/products" replace />} />
+          <Route path="/products" element={<ProductManager />} />
+          <Route path="*" element={<Navigate to="/products" replace />} />
         </Routes>
-      </div>
-    </Router>
+      </main>
+    </BrowserRouter>
   );
-};
+}
 
 export default App;
